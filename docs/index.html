@@ -77,9 +77,17 @@
     .tagline {
       font-size: clamp(18px, 2.4vw, 21px);
       color: var(--muted);
+      margin: 0 auto 10px;
+      max-width: 520px;
+    }
+    .footnote {
+      font-size: 12.5px;
+      color: var(--muted);
       margin: 0 auto 36px;
       max-width: 520px;
     }
+    .footnote a { color: inherit; }
+    sup { font-size: 0.6em; line-height: 0; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .btn {
       display: inline-flex;
@@ -166,9 +174,10 @@
         <img class="app-icon" src="icon.png" alt="Ren app icon" />
         <h1>Ren</h1>
         <p class="tagline">
-          <em>Ren</em> (Swedish for <em>clean</em>) is a lightweight, open-source macOS cleaner
-          with a native frosted-glass interface and a fast Rust scanning engine.
+          Ren is a lightweight, open-source macOS cleaner with a native frosted-glass
+          interface and a fast Rust scanning engine.<sup><a href="#footnote-1" id="ref-1">1</a></sup>
         </p>
+        <p class="footnote" id="footnote-1">1. <em>Ren</em> is Swedish for <em>clean</em>.</p>
         <div class="actions">
           <a class="btn btn-primary" id="download" href="https://github.com/benjaminmishra/ren/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
