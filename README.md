@@ -50,6 +50,12 @@ build.sh              # One-command release bundler -> dist/Ren.app
 
 Grab the latest Universal macOS package (`.dmg` or `.zip` for Apple Silicon & Intel) from **[GitHub Releases](https://github.com/benjaminmishra/ren/releases/latest)**.
 
+Or install with Homebrew:
+
+```bash
+brew install --cask benjaminmishra/ren/ren
+```
+
 > **First launch note**: Ren is ad-hoc signed rather than notarized with a paid Apple Developer ID. Right-click `Ren.app` ➔ **Open** on first launch, or run `xattr -cr /Applications/Ren.app`.
 
 ---

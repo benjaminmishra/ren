@@ -136,6 +136,52 @@
     .btn svg { width: 17px; height: 17px; }
     .meta { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
 
+    .install { max-width: 470px; margin: 30px auto 0; }
+    .install-title {
+      margin: 0 0 9px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .install-cmd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 9px 9px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .install-cmd code {
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .copy-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--ink); background: rgba(127,127,127,.12); }
+    .copy-btn svg { width: 15px; height: 15px; }
+    .copy-btn .check { display: none; }
+    .copy-btn.copied .copy { display: none; }
+    .copy-btn.copied .check { display: block; color: var(--accent); }
+
     .features {
       margin-top: 88px;
       display: grid;
@@ -220,6 +266,17 @@
           </a>
         </div>
         <p class="meta" id="meta">Universal binary · macOS 12+ · ~1.4 MB · Free &amp; open source</p>
+
+        <div class="install">
+          <p class="install-title">or install with Homebrew</p>
+          <div class="install-cmd">
+            <code>brew install --cask benjaminmishra/ren/ren</code>
+            <button class="copy-btn" id="copy-brew" type="button" aria-label="Copy Homebrew command">
+              <svg class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
       </section>
 
       <section class="features" id="features">
@@ -242,8 +299,9 @@
       </section>
 
       <p class="note">
-        First launch: Ren is ad-hoc signed, so right-click the app and choose <strong>Open</strong>,
-        or run <code>xattr -cr /Applications/Ren.app</code>.
+        Installing from the DMG instead? Ren is ad-hoc signed, so on first launch
+        right-click the app and choose <strong>Open</strong>, or run
+        <code>xattr -cr /Applications/Ren.app</code>.
       </p>
     </main>
 
@@ -277,6 +335,34 @@
       });
 
       sync();
+    })();
+
+    // Copy the Homebrew install command.
+    (function () {
+      var btn = document.getElementById('copy-brew');
+      if (!btn) return;
+      var cmd = 'brew install --cask benjaminmishra/ren/ren';
+
+      function done() {
+        btn.classList.add('copied');
+        setTimeout(function () { btn.classList.remove('copied'); }, 1500);
+      }
+
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(cmd).then(done).catch(function () {});
+          return;
+        }
+        var area = document.createElement('textarea');
+        area.value = cmd;
+        area.setAttribute('readonly', '');
+        area.style.position = 'absolute';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(area);
+      });
     })();
 
     // Point the download button straight at the newest .dmg asset when possible.
